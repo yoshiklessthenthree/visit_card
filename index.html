@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Байкин Егор Алексеевич — сайт-визитка</title>
+
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (systemDark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f4f6f8;
+      overflow-x: hidden;
+      word-wrap: break-word;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Шапка */
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 20px 0;
+      transition: background-color 0.3s;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .site-title {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .theme-toggle {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.15);
+      font-size: 20px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+      transform: rotate(15deg);
+    }
+
+    /* Секции */
+    section {
+      background-color: #fff;
+      margin: 25px 0;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 8px;
+    }
+
+    /* Общая информация */
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      align-items: flex-start;
+    }
+
+    .profile-photo {
+      width: 220px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 3px solid #2c3e50;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .profile-info h2 {
+      margin-top: 0;
+    }
+
+    .profile-info p {
+      margin-bottom: 12px;
+    }
+
+    .warning {
+      background-color: #fdf2f2;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    .warning summary {
+      color: #d00000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .warning summary:hover {
+      text-decoration: underline;
+    }
+
+    .warning p {
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    /* Биография */
+    .biography p {
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .biography p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Навыки */
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-item {
+      background-color: #f0f4f8;
+      padding: 20px 22px;
+      border-left: 4px solid #2c3e50;
+      border-radius: 8px;
+    }
+
+    .skill-item h3 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+      font-size: 18px;
+    }
+
+    .skill-item p {
+      line-height: 1.65;
+    }
+
+    /* Интересы */
+    .interests-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .interest-block {
+      background-color: #f0f4f8;
+      border-radius: 8px;
+      padding: 25px;
+    }
+
+    .interest-category {
+      font-size: 22px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d5dde5;
+    }
+
+    .favorite {
+      display: flex;
+      gap: 25px;
+      align-items: flex-start;
+      margin-bottom: 25px;
+    }
+
+    .favorite-image {
+      width: 220px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      background-color: #d5dde5;
+      flex-shrink: 0;
+    }
+
+    .favorite-info {
+      flex: 1;
+    }
+
+    .favorite-label {
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #6b7a89;
+      margin-bottom: 4px;
+    }
+
+    .favorite-title {
+      font-size: 20px;
+      color: #2c3e50;
+      margin-bottom: 12px;
+    }
+
+    .top-block {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    .top-block h4 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .top-block p {
+      margin-bottom: 15px;
+    }
+
+    .top-block ol {
+      padding-left: 22px;
+    }
+
+    .top-block li {
+      margin-bottom: 6px;
+    }
+
+    .top-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .top-columns h5 {
+      font-size: 16px;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    /* Футер */
+    .footer {
+      background-color: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 30px 0 20px;
+      margin-top: 30px;
+      transition: background-color 0.3s;
+    }
+
+    .footer-title {
+      color: #fff;
+      border-bottom: none;
+      margin-bottom: 15px;
+      padding-bottom: 0;
+    }
+
+    .social-list {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .social-link img {
+      width: 26px;
+      height: 26px;
+      transition: transform 0.25s ease;
+    }
+
+    .social-link:hover,
+    .social-link:focus-visible {
+      transform: translateY(-5px) scale(1.12);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .social-link:hover img,
+    .social-link:focus-visible img {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .social-link:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .social-link.telegram:hover,
+    .social-link.telegram:focus-visible {
+      background-color: #229ed9;
+    }
+
+    .social-link.vk:hover,
+    .social-link.vk:focus-visible {
+      background-color: #0077ff;
+    }
+
+    .social-link.discord:hover,
+    .social-link.discord:focus-visible {
+      background-color: #5865f2;
+    }
+
+    .copyright {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    /* Тёмная тема */
+    [data-theme="dark"] body {
+      background-color: #12161c;
+      color: #d8dee6;
+    }
+
+    [data-theme="dark"] header,
+    [data-theme="dark"] .footer {
+      background-color: #1a2029;
+    }
+
+    [data-theme="dark"] section {
+      background-color: #1b212a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="dark"] h2 {
+      color: #e8edf3;
+      border-bottom-color: #2f3947;
+    }
+
+    [data-theme="dark"] .footer-title {
+      color: #fff;
+    }
+
+    [data-theme="dark"] .profile-photo {
+      border-color: #5b7a99;
+    }
+
+    [data-theme="dark"] .skill-item,
+    [data-theme="dark"] .interest-block {
+      background-color: #232b36;
+      border-left-color: #5b7a99;
+    }
+
+    [data-theme="dark"] .skill-item h3,
+    [data-theme="dark"] .interest-category,
+    [data-theme="dark"] .favorite-title,
+    [data-theme="dark"] .top-block h4,
+    [data-theme="dark"] .top-columns h5 {
+      color: #e8edf3;
+    }
+
+    [data-theme="dark"] .interest-category {
+      border-bottom-color: #364253;
+    }
+
+    [data-theme="dark"] .favorite-label {
+      color: #8d9bab;
+    }
+
+    [data-theme="dark"] .favorite-image {
+      background-color: #2f3947;
+    }
+
+    [data-theme="dark"] .top-block {
+      background-color: #1b212a;
+    }
+
+    [data-theme="dark"] .warning {
+      background-color: #2b1d21;
+    }
+
+    [data-theme="dark"] .warning summary {
+      color: #ff6b6b;
+    }
+
+    /* Анимация появления при скролле */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease, background-color 0.3s, color 0.3s;
+    }
+
+    .js .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease, background-color 0.3s, color 0.3s;
+    }
+
+    .js .reveal.visible,
+    .js .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal,
+      .js .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Адаптивность: планшеты */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 15px;
+      }
+
+      section {
+        padding: 22px;
+        margin: 18px 0;
+      }
+
+      .skills-list {
+        grid-template-columns: 1fr;
+      }
+
+      .favorite {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .favorite-image {
+        width: 100%;
+        max-width: 260px;
+        height: 340px;
+      }
+
+      .favorite-info {
+        width: 100%;
+      }
+    }
+
+    /* Адаптивность: телефоны */
+    @media (max-width: 600px) {
+      body {
+        font-size: 15px;
+      }
+
+      .site-title {
+        font-size: 20px;
+      }
+
+      nav ul {
+        gap: 8px 16px;
+      }
+
+      nav a {
+        display: inline-block;
+        padding: 6px 0;
+      }
+
+      section {
+        padding: 18px 16px;
+        border-radius: 6px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .profile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .profile-photo {
+        width: 180px;
+        height: 220px;
+      }
+
+      .profile-info {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .warning {
+        text-align: left;
+      }
+
+      .biography p {
+        margin-bottom: 18px;
+        line-height: 1.65;
+      }
+
+      .skill-item {
+        padding: 16px;
+      }
+
+      .skill-item h3 {
+        font-size: 17px;
+      }
+
+      .interest-block {
+        padding: 16px;
+      }
+
+      .interest-category {
+        font-size: 20px;
+      }
+
+      .favorite-image {
+        max-width: 220px;
+        height: 300px;
+      }
+
+      .favorite-title {
+        font-size: 18px;
+      }
+
+      .top-block {
+        padding: 14px 16px;
+      }
+
+      .top-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .social-list {
+        gap: 16px;
+      }
+
+      .social-link {
+        width: 56px;
+        height: 56px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .profile-photo {
+        width: 150px;
+        height: 190px;
+      }
+
+      .favorite-image {
+        max-width: 180px;
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div>
+        <p class="site-title">Сайт-визитка</p>
+
+        <nav>
+          <ul>
+            <li><a href="#about">Общая информация</a></li>
+            <li><a href="#biography">Биография</a></li>
+            <li><a href="#skills">Навыки</a></li>
+            <li><a href="#interests">Интересы</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Переключить тему" title="Переключить тему">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="about" class="about reveal">
+      <div class="profile">
+        <img src="photo.jpg" alt="Фотография Егора Байкина" class="profile-photo">
+
+        <div class="profile-info">
+          <h2>Байкин Егор Алексеевич</h2>
+
+          <p>
+            Привет, меня зовут Егор, мне 20 лет, я студент 3 курса ИФиЖ СГУ. Этот сайт посвящен моей скромной персоне, здесь вы узнаете практически всё, что вам нужно знать обо мне для совместной работы или просто сосуществования рядом.
+          </p>
+
+          <details class="warning">
+            <summary>Важное предупреждение!</summary>
+            <p>
+              Если после ознакомления с данным сайтом вы захотите меня нанять в качестве сотрудника в свою чудо-компанию (Зачем?), то я снимаю с себя ответственность за данное решение. Я — классический ноющий зумер. Меня нужно холить и лелеять, не ругаться и не портить вайб в радиусе 300 метров вокруг меня, иначе я расстроюсь и уйду. Возможно, уволюсь. Вы предупреждены.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="biography" class="biography reveal">
+      <h2>Краткая биография</h2>
+
+      <p>
+        Я родился в июле 2006 года. По знаку зодиака — Рак, талисманом считается агат. В раннем возрасте, по свидетельству моей матери, я не демонстрировал выдающихся способностей, однако отличался спокойным и тихим характером. Я вырос в семье без отца, что оказало заметное влияние на моё личное развитие. В настоящее время мне знакомы такие особенности, как обсессивно-компульсивное расстройство, синдром дефицита внимания и гиперактивности, а также склонность к депрессивным состояниям. В целом это можно охарактеризовать как довольно распространённый набор переживаний для представителя моего поколения.
+      </p>
+
+      <p>
+        В школе я учился на среднем уровне, однако серьёзных академических трудностей не испытывал. Исключение составляла математика: даже при использовании калькулятора я склонен перепроверять простейшие вычисления по два раза, поскольку опасаюсь ошибиться при вводе цифр. Несмотря на преимущественно формальную подготовку к ЕГЭ, мне удалось сдать экзамены на средний балл, чем я до сих пор остаюсь вполне доволен. С ранних лет я хотел получить образование по направлению «журналистика», поэтому в десятом классе окончил Школу журналистики при ИФиЖ. Итоговый лонгрид я выполнил на высший балл, что позволяет мне считать обучение полезным.
+      </p>
+
+      <p>
+        После одиннадцатого класса я поступил на платное отделение факультета журналистики СГУ. У меня была возможность поступить на бюджетное отделение по направлению «политология», однако я сделал выбор в пользу профессиональных интересов. В настоящее время я учусь на третьем курсе. Чтобы иметь дополнительный доход, я устроился оператором горячей линии одного из крупных операторов сотовой связи. Эта деятельность не вполне соответствует моим профессиональным интересам, однако обеспечивает стабильную заработную плату. Работа научила меня доступно объяснять абонентам, в том числе пожилого возраста, принципы работы домашнего интернета, вести диалог в конфликтных ситуациях и сохранять стрессоустойчивость — не безграничную, но достаточную для выполнения служебных обязанностей. За полтора года работы я ни разу не испытывал желания покинуть рабочее место в эмоциональном порыве, что считаю определённым достижением.
+      </p>
+
+      <p>
+        В свободное от учёбы и работы время я занимаюсь изучением дизайна. У меня есть опыт работы в Figma: я создаю визуальные материалы, инфографику и элементы оформления. Ранее я работал контент-креатором для одного из телеграм-каналов, посвящённых игре Honkai: Star Rail, где разрабатывал карточки с описанием навыков персонажей, гайды по их прокачке и интерактивные материалы. Сейчас я помогаю друзьям с оформлением телеграм-каналов пирсинг- и тату-мастеров: создаю прайс-листы, памятки для клиентов и анонсы мероприятий студии. Последний крупный проект, который сейчас в разработке, — оформление обучающего курса для начинающих пирсинг-мастеров.
+      </p>
+    </section>
+
+    <section id="skills" class="skills reveal">
+      <h2>Навыки</h2>
+
+      <div class="skills-list">
+        <article class="skill-item reveal-item">
+          <h3>Работа с текстом</h3>
+          <p>
+            Обладаю опытом подготовки текстов в различных жанрах. В рамках профессиональной и учебной деятельности создаю материалы разного формата — от деловой коммуникации с коллегами до аналитических публикаций, посвящённых внутренней политике страны. Готов выполнять текстовые задачи с учётом поставленной цели, целевой аудитории и требуемого стиля изложения.
+          </p>
+        </article>
+
+        <article class="skill-item reveal-item">
+          <h3>Владение Figma</h3>
+          <p>
+            Знаком с базовым функционалом сервиса Figma и применяю его для создания визуальных материалов. Могу подготовить карточку любого назначения: от памятки для клиента до сложной по структуре инфографики. Заинтересован в дальнейшем развитии навыков, в том числе в направлении веб-дизайна.
+          </p>
+        </article>
+
+        <article class="skill-item reveal-item">
+          <h3>Фото- и видеосъёмка</h3>
+          <p>
+            Готов оказать содействие в организации фото- и видеофиксации мероприятий. При необходимости могу участвовать в разработке визуальной концепции съёмки и выполнять функции креативного продюсера. Для реализации проекта потребуется базовая идея заказчика и техническое содействие на площадке.
+          </p>
+        </article>
+
+        <article class="skill-item reveal-item">
+          <h3>Ведение социальных сетей</h3>
+          <p>
+            Оказываю помощь в ведении блогов и публичных страниц в социальных сетях. Могу привести оформление аккаунта к единому визуальному стилю, разработать контент-план, подготовить публикации и взаимодействовать с аудиторией. Отношусь к правкам конструктивно и стремлюсь вносить необходимые корректировки оперативно.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="interests" class="interests reveal">
+      <h2>Интересы</h2>
+
+      <div class="interests-list">
+
+        <article class="interest-block reveal-item">
+          <h3 class="interest-category">Литература</h3>
+
+          <div class="favorite">
+            <img src="dark_forest.jpg" alt="Обложка книги «Тёмный лес»" class="favorite-image">
+
+            <div class="favorite-info">
+              <p class="favorite-label">Любимая книга</p>
+              <h4 class="favorite-title">Лю Цисинь «Тёмный лес»</h4>
+              <p>
+                «Тёмный лес» — вторая книга из трилогии «Воспоминания о прошлом Земли» китайского фантаста Лю Цисиня. Я люблю всю трилогию в целом, однако именно вторая книга для меня является самой любимой. Люблю я её за то чувство неотвратимого конца, которое есть на протяжении всего произведения. Герои находятся в заведомо проигрышном положении, к ним летит флот Трисоляриса, за их деятельностью постоянно следят Софоны, которые позволяют пришельцам знать досконально о готовящихся планах на Земле.
+              </p>
+            </div>
+          </div>
+
+          <div class="top-block">
+            <h4>Топ-3</h4>
+            <ol>
+              <li>Лю Цисинь «Задача трёх тел»</li>
+              <li>Харуки Мураками «Норвежский лес»</li>
+              <li>Михаил Булгаков «Мастер и Маргарита»</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="interest-block reveal-item">
+          <h3 class="interest-category">Кино</h3>
+
+          <div class="favorite">
+            <img src="evangelion.jpg" alt="Постер фильма «Evangelion 3.0+1.01: Как-то раз»" class="favorite-image">
+
+            <div class="favorite-info">
+              <p class="favorite-label">Любимый фильм</p>
+              <h4 class="favorite-title">«Evangelion 3.0+1.01: Как-то раз»</h4>
+              <p>
+                Последний ребилд Евангелиона, который завершает переосмысление всей вселенной проекта. Пожалуй, это самое достойное прощание с культовой вселенной — последняя битва, которой посвящена добрая половина фильма, ставит точку в размышлениях Хидэаки Анно о своем положении в мире. И, по сравнению с оригиналом, ответ куда более жизнеутверждающий — бежать от себя не получится бесконечно, однажды нужно будет принять себя. Довершает этот финал, на мой взгляд, лучшая из песен в саундтреке вселенной — «One Last Kiss» японской певицы Хикару Утады. «Sayonara, subete no Evangelion», как сказал Синдзи. А я попрощаться не могу, поэтому периодически возвращаюсь к фильму.
+              </p>
+            </div>
+          </div>
+
+          <div class="top-block">
+            <h4>Топ-3</h4>
+            <ol>
+              <li>«Годы» (сериал)</li>
+              <li>«Зона интересов»</li>
+              <li>«Человек-бензопила. Фильм: история Резе»</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="interest-block reveal-item">
+          <h3 class="interest-category">Музыка</h3>
+
+          <div class="favorite">
+            <img src="lux.jpg" alt="Обложка альбома «LUX» Rosalia" class="favorite-image">
+
+            <div class="favorite-info">
+              <p class="favorite-label">Любимый альбом</p>
+              <h4 class="favorite-title">Rosalia — «LUX»</h4>
+              <p>
+                Последний альбом испанской певицы Росалии, на мой взгляд, — это лучший альбом нашего поколения. В мире, где бог умер 150 лет назад и каждое новое поколение отдаляется от теологических институтов всё дальше и дальше, выходит альбом, посвященный отношениям конкретного человека с Божественным. И этот альбом становится общепризнанным альбомом года по всему миру. Вау. Люблю я этот альбом не только с концептуальной точки зрения, он потрясает качеством постановки. Это не микстейп с разрозненными треками, это целая история, описанная в музыке. Звучание альбома тоже выбивается из современных канонов музыки, это, по сути, классическая музыка, записанная с Лондонским симфоническим оркестром. Сложно описать словами этот альбом, его нужно послушать.
+              </p>
+            </div>
+          </div>
+
+          <div class="top-block">
+            <h4>Топ-3</h4>
+            <ol>
+              <li>Ooes «Когда наступит конец света»</li>
+              <li>Charli XCX «Music, Fashion, Film»</li>
+              <li>Noize MC «Выход в город»</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="interest-block reveal-item">
+          <h3 class="interest-category">Игры</h3>
+
+          <div class="favorite">
+            <img src="ME2.jpg" alt="Обложка игры Mass Effect 2" class="favorite-image">
+
+            <div class="favorite-info">
+              <p class="favorite-label">Любимая игра</p>
+              <h4 class="favorite-title">Mass Effect 2</h4>
+              <p>
+                Вторая часть трилогии Mass Effect занимает особое место в моем сердце. Вторая часть значительно отличается от двух других игр, она имеет более гнетущую атмосферу, за счёт того, что перед лицом команды стоит миссия, от которой зависит жизнь всего человечества и мировой цивилизации. Суицидальная миссия впервые заставила меня почувствовать трепет к персонажам игры. Я помню, как после «плохой» концовки я со слезами на глазах начал перепроходить игру с нуля, чтобы закрыть все квесты персонажей, и они пережили финал. Жаль, что вселенная Mass Effect не пережила управление ЕА, ещё сильнее жаль, что нельзя вернуться назад и перепройти на хорошую концовку. Кила Се'лай, Mass Effect.
+              </p>
+            </div>
+          </div>
+
+          <div class="top-block">
+            <h4>Вместо топа</h4>
+            <p>
+              К сожалению, сейчас у меня практически нет времени играть в хорошие игры. Ключевое слово — «хорошие». Поэтому теперь моё свободное время занимают гача-игры, в частности Genshin Impact и Honkai: Star Rail. В обеих у меня уже, к сожалению, около 1100 дней активности. 3 года беспрерывной активности в каждой из гач. Ужас, на что я трачу свою жизнь? Правильно, на топ любимых персонажей в этих играх! Потому что могу.
+            </p>
+
+            <div class="top-columns">
+              <div>
+                <h5>Топ GI</h5>
+                <ol>
+                  <li>Скарамучча (Странник)</li>
+                  <li>Райдэн Эи</li>
+                  <li>Царица, Анастасия Фёдоровна Снежная</li>
+                </ol>
+              </div>
+
+              <div>
+                <h5>Топ HSR</h5>
+                <ol>
+                  <li>Ахерон</li>
+                  <li>Кафка</li>
+                  <li>Дань Хэн</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contacts" class="footer">
+    <div class="container">
+      <h2 class="footer-title">Контакты</h2>
+
+      <ul class="social-list">
+        <li>
+          <a href="https://t.me/berueg1s" class="social-link telegram" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+            <img src="https://cdn.simpleicons.org/telegram/ffffff" alt="Telegram">
+          </a>
+        </li>
+        <li>
+          <a href="https://vk.com/neskwik_with_beer" class="social-link vk" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте">
+            <img src="https://cdn.simpleicons.org/vk/ffffff" alt="ВКонтакте">
+          </a>
+        </li>
+        <li>
+          <a href="https://discord.com/users/478273628895445012" class="social-link discord" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+            <img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord">
+          </a>
+        </li>
+      </ul>
+
+      <p class="copyright">© 2026. designed by yoshi.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Плавная прокрутка по меню
+    document.querySelectorAll('nav a').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+
+        var target = document.querySelector(link.getAttribute('href'));
+
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Переключатель темы
+    var themeToggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+
+    function updateToggleIcon() {
+      if (themeToggle) {
+        themeToggle.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+    }
+
+    updateToggleIcon();
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function () {
+        var newTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateToggleIcon();
+      });
+    }
+
+    // Анимация появления при скролле
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0,
+      rootMargin: '0px 0px -60px 0px'
+    });
+
+    document.querySelectorAll('.reveal, .reveal-item').forEach(function (el, index) {
+      if (el.classList.contains('reveal-item')) {
+        el.style.transitionDelay = (index % 4) * 0.1 + 's';
+      }
+      revealObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>
