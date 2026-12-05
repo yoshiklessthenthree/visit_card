@@ -14,8 +14,13 @@
     })();
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
+      --font-accent: "Playfair Display", Georgia, "Times New Roman", serif;
       --bg: #f6faf7;
       --surface: #ffffff;
       --soft: #eaf4ee;
@@ -162,6 +167,7 @@
       position: relative;
       margin-bottom: 32px;
       padding-bottom: 14px;
+      font-family: var(--font-accent);
       font-size: 30px;
       font-weight: 600;
       color: var(--accent);
@@ -201,11 +207,42 @@
     }
 
     .profile-info h2 {
-      font-size: 34px;
+      font-size: 36px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      padding-bottom: 0;
+    }
+
+    .profile-info h2::after {
+      display: none;
+    }
+
+    .nickname {
+      position: relative;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--accent-2);
+    }
+
+    .nickname::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 48px;
+      height: 3px;
+      border-radius: 3px;
+      background-color: var(--accent-2);
     }
 
     .profile-info p {
       margin-bottom: 18px;
+    }
+
+    .profile-info .nickname {
+      margin-bottom: 28px;
     }
 
     .warning {
@@ -646,9 +683,14 @@
 
       .profile-info h2 {
         font-size: 28px;
+        margin-bottom: 8px;
       }
 
-      .profile-info h2::after {
+      .nickname {
+        font-size: 15px;
+      }
+
+      .nickname::after {
         left: 50%;
         transform: translateX(-50%);
       }
@@ -764,6 +806,7 @@
 
         <div class="profile-info">
           <h2>Байкин Егор Алексеевич</h2>
+          <p class="nickname">широко известен в узких кругах как йошик&lt;3</p>
 
           <p>
             Привет, меня зовут Егор, мне 20 лет, я студент 3 курса ИФиЖ СГУ. Этот сайт посвящен моей скромной персоне, здесь вы узнаете практически всё, что вам нужно знать обо мне для совместной работы или просто сосуществования рядом.
@@ -1007,7 +1050,7 @@
         </li>
       </ul>
 
-      <p class="copyright">© 2026. designed by yoshi.</p>
+      <p class="copyright">© 2026. Сайт-визитка.</p>
     </div>
   </footer>
 
